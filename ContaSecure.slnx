@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ContaSecure/ContaSecure.csproj" />
+  <Project Path="Core/Core.csproj" />
+</Solution>
