@@ -447,5 +447,69 @@ namespace Core.Repositorios
             cmd.Parameters.AddWithValue("@Motivo", string.IsNullOrWhiteSpace(motivo) ? DBNull.Value : motivo.Trim());
             cmd.ExecuteNonQuery();
         }
+        public IEnumerable<AplicacionPagoCFDI> ObtenerAplicacionesPago(int? idCfdiDocumento = null)
+        {
+            List<AplicacionPagoCFDI> lista = new List<AplicacionPagoCFDI>();
+
+            using MySqlConnection conn = ConexionSQL.CrearConexion("APP");
+            conn.Open();
+
+            string sql = @"
+                SELECT ID_APLICACION, ID_CFDI_PAGO, ID_CFDI_DOCUMENTO,
+                       NUMERO_PARCIALIDAD, SALDO_ANTERIOR_MONEDA, MONTO_PAGADO_MONEDA,
+                       SALDO_INSOLUTO_MONEDA, TIPO_CAMBIO_PAGO, MONTO_PAGADO_MXN,
+                       DIFERENCIA_CAMBIARIA_MXN, FECHA_PAGO
+                FROM aplicacion_pagos_cfdi
+                WHERE (@IdDoc IS NULL OR ID_CFDI_DOCUMENTO = @IdDoc)
+                ORDER BY FECHA_PAGO DESC, NUMERO_PARCIALIDAD DESC, ID_APLICACION DESC;";
+
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@IdDoc", idCfdiDocumento.HasValue ? idCfdiDocumento.Value : DBNull.Value);
+
+            using MySqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                lista.Add(new AplicacionPagoCFDI
+                {
+                    IdAplicacion = Convert.ToInt32(r["ID_APLICACION"]),
+                    IdCfdiPago = Convert.ToInt32(r["ID_CFDI_PAGO"]),
+                    IdCfdiDocumento = Convert.ToInt32(r["ID_CFDI_DOCUMENTO"]),
+                    NumeroParcialidad = Convert.ToInt32(r["NUMERO_PARCIALIDAD"]),
+                    SalarioAnteriorMoneda = Convert.ToDecimal(r["SALDO_ANTERIOR_MONEDA"]),
+                    MontoPagadoMoneda = Convert.ToDecimal(r["MONTO_PAGADO_MONEDA"]),
+                    SaldoInsolutoMoneda = Convert.ToDecimal(r["SALDO_INSOLUTO_MONEDA"]),
+                    TipoCambioPago = Convert.ToDecimal(r["TIPO_CAMBIO_PAGO"]),
+                    MontoPagadoMxn = Convert.ToDecimal(r["MONTO_PAGADO_MXN"]),
+                    DiferenciaCambiariaMxn = Convert.ToDecimal(r["DIFERENCIA_CAMBIARIA_MXN"]),
+                    FechaPago = Convert.ToDateTime(r["FECHA_PAGO"])
+                });
+            }
+
+            return lista;
+        }
+
+        public DataTable ListarControlCfdiPagos(string? busqueda = null)
+        {
+            DataTable tabla = new DataTable();
+
+            using MySqlConnection conn = ConexionSQL.CrearConexion("APP");
+            conn.Open();
+
+            string sql = @"
+                SELECT *
+                FROM vw_control_cfdi_pagos
+                WHERE (@Busqueda IS NULL OR @Busqueda = ''
+                       OR UUID COLLATE utf8mb4_unicode_ci LIKE CONCAT('%', @Busqueda COLLATE utf8mb4_unicode_ci, '%')
+                       OR RFC_EMISOR COLLATE utf8mb4_unicode_ci LIKE CONCAT('%', @Busqueda COLLATE utf8mb4_unicode_ci, '%')
+                       OR RFC_RECEPTOR COLLATE utf8mb4_unicode_ci LIKE CONCAT('%', @Busqueda COLLATE utf8mb4_unicode_ci, '%'))
+                ORDER BY FECHA_EMISION DESC, ID_CFDI DESC;";
+
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@Busqueda", string.IsNullOrWhiteSpace(busqueda) ? DBNull.Value : busqueda.Trim());
+
+            using MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+            adapter.Fill(tabla);
+            return tabla;
+        }
     }
 }

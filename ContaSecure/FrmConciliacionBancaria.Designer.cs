@@ -31,9 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmConciliacionBancaria));
             label1 = new Label();
             groupBox1 = new GroupBox();
+            lblImportes = new Label();
             lblPendientes = new Label();
             lblMovimientosConciliados = new Label();
-            lblImportes = new Label();
             comboBox1 = new ComboBox();
             comboBox2 = new ComboBox();
             label2 = new Label();
@@ -53,8 +53,8 @@
             label8 = new Label();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
-            tabPage2 = new TabPage();
             dgvMovimientosPendientes = new DataGridView();
+            tabPage2 = new TabPage();
             dgvCandidatos = new DataGridView();
             tabPage3 = new TabPage();
             dgvConciliaciones = new DataGridView();
@@ -64,8 +64,8 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
-            tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvMovimientosPendientes).BeginInit();
+            tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCandidatos).BeginInit();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvConciliaciones).BeginInit();
@@ -94,6 +94,16 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Movimientos ";
             // 
+            // lblImportes
+            // 
+            lblImportes.AutoSize = true;
+            lblImportes.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblImportes.Location = new Point(6, 172);
+            lblImportes.Name = "lblImportes";
+            lblImportes.Size = new Size(126, 38);
+            lblImportes.TabIndex = 5;
+            lblImportes.Text = "Importes";
+            // 
             // lblPendientes
             // 
             lblPendientes.AutoSize = true;
@@ -113,16 +123,6 @@
             lblMovimientosConciliados.Size = new Size(326, 38);
             lblMovimientosConciliados.TabIndex = 2;
             lblMovimientosConciliados.Text = "Movimientos Conciliados";
-            // 
-            // lblImportes
-            // 
-            lblImportes.AutoSize = true;
-            lblImportes.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblImportes.Location = new Point(6, 172);
-            lblImportes.Name = "lblImportes";
-            lblImportes.Size = new Size(126, 38);
-            lblImportes.TabIndex = 5;
-            lblImportes.Text = "Importes";
             // 
             // comboBox1
             // 
@@ -306,6 +306,15 @@
             tabPage1.Text = "Movimientos Pendientes";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // dgvMovimientosPendientes
+            // 
+            dgvMovimientosPendientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvMovimientosPendientes.Location = new Point(13, 20);
+            dgvMovimientosPendientes.Name = "dgvMovimientosPendientes";
+            dgvMovimientosPendientes.RowHeadersWidth = 62;
+            dgvMovimientosPendientes.Size = new Size(965, 367);
+            dgvMovimientosPendientes.TabIndex = 0;
+            // 
             // tabPage2
             // 
             tabPage2.Controls.Add(dgvCandidatos);
@@ -316,15 +325,6 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Candidatos";
             tabPage2.UseVisualStyleBackColor = true;
-            // 
-            // dgvMovimientosPendientes
-            // 
-            dgvMovimientosPendientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMovimientosPendientes.Location = new Point(13, 20);
-            dgvMovimientosPendientes.Name = "dgvMovimientosPendientes";
-            dgvMovimientosPendientes.RowHeadersWidth = 62;
-            dgvMovimientosPendientes.Size = new Size(965, 367);
-            dgvMovimientosPendientes.TabIndex = 0;
             // 
             // dgvCandidatos
             // 
@@ -394,15 +394,17 @@
             Controls.Add(label1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmConciliacionBancaria";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Conciliacion Bancaria";
+            Load += FrmConciliacionBancaria_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
-            tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvMovimientosPendientes).EndInit();
+            tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvCandidatos).EndInit();
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvConciliaciones).EndInit();

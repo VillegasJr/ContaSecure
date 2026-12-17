@@ -1,6 +1,7 @@
 ﻿using Core.Clases;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 
 namespace Core.Interfazes
@@ -37,5 +38,7 @@ namespace Core.Interfazes
         IEnumerable<CfdiImpuesto> ObtenerImpuestosPorCfdi(int idCfdi);
 
         void CancelarComprobante(int idCfdi, int idUsuario, string? motivo = null);
+        IEnumerable<AplicacionPagoCFDI> ObtenerAplicacionesPago(int? idCfdiDocumento = null);
+        DataTable ListarControlCfdiPagos(string? busqueda = null);
     }
 }

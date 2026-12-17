@@ -178,7 +178,7 @@
             dgvReporte.Name = "dgvReporte";
             dgvReporte.RowHeadersWidth = 62;
             dgvReporte.Size = new Size(1463, 624);
-            dgvReporte.TabIndex = 0;
+            dgvReporte.TabIndex = 17;
             // 
             // btnVolver
             // 
@@ -212,7 +212,9 @@
             Controls.Add(label1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmReportesContables";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Reportes Contables";
+            Load += FrmReportesContables_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvReporte).EndInit();
             ResumeLayout(false);

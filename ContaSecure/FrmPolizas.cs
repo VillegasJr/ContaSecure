@@ -110,16 +110,20 @@ namespace ContaSecure
             try
             {
                 var periodos = (_periodoRepo.ListarTodos() ?? Enumerable.Empty<PeriodoContable>())
-                    .Select(p => new
-                    {
-                        p.IdPeriodo,
-                        TextoPeriodo = $"{p.Mes:00}/{p.Anio} ({p.Estado})"
-                    })
-                    .ToList();
+                .Select(p => new
+                {
+                    p.IdPeriodo,
+                    TextoPeriodo = $"{p.Mes:00}/{p.Anio} ({p.Estado})"
+                })
+                .ToList();
 
+                CmbPeriodo.DataSource = null;
                 CmbPeriodo.DisplayMember = "TextoPeriodo";
                 CmbPeriodo.ValueMember = "IdPeriodo";
                 CmbPeriodo.DataSource = periodos;
+
+                if (CmbPeriodo.Items.Count > 0)
+                    CmbPeriodo.SelectedIndex = 0;
 
                 var cuentas = _cuentaRepo.ListarQuePermitenMovimientos(soloActivas: true)
                 .Select(c => new

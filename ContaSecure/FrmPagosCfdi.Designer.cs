@@ -63,12 +63,12 @@
             btnAplicarPago = new Button();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
-            tabPage2 = new TabPage();
-            tabPage3 = new TabPage();
-            btnVolver = new Button();
             dataGridView1 = new DataGridView();
+            tabPage2 = new TabPage();
             dataGridView2 = new DataGridView();
+            tabPage3 = new TabPage();
             dataGridView3 = new DataGridView();
+            btnVolver = new Button();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown3).BeginInit();
@@ -77,10 +77,10 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown6).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
-            tabPage2.SuspendLayout();
-            tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
             SuspendLayout();
             // 
@@ -100,7 +100,7 @@
             lblSaldosTotales.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblSaldosTotales.AutoSize = true;
             lblSaldosTotales.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSaldosTotales.Location = new Point(1374, 19);
+            lblSaldosTotales.Location = new Point(1381, 63);
             lblSaldosTotales.Name = "lblSaldosTotales";
             lblSaldosTotales.Size = new Size(209, 38);
             lblSaldosTotales.TabIndex = 1;
@@ -425,39 +425,6 @@
             tabPage1.Text = "Documentos/CFDI";
             tabPage1.UseVisualStyleBackColor = true;
             // 
-            // tabPage2
-            // 
-            tabPage2.BackColor = Color.Transparent;
-            tabPage2.Controls.Add(dataGridView2);
-            tabPage2.Location = new Point(4, 34);
-            tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1549, 383);
-            tabPage2.TabIndex = 1;
-            tabPage2.Text = "Control de pagos";
-            // 
-            // tabPage3
-            // 
-            tabPage3.Controls.Add(dataGridView3);
-            tabPage3.Location = new Point(4, 34);
-            tabPage3.Name = "tabPage3";
-            tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(1549, 383);
-            tabPage3.TabIndex = 2;
-            tabPage3.Text = "Historial de parcialidades aplicadas";
-            tabPage3.UseVisualStyleBackColor = true;
-            // 
-            // btnVolver
-            // 
-            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnVolver.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnVolver.Location = new Point(1311, 1070);
-            btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(219, 49);
-            btnVolver.TabIndex = 34;
-            btnVolver.Text = "Volver";
-            btnVolver.UseVisualStyleBackColor = true;
-            // 
             // dataGridView1
             // 
             dataGridView1.AllowUserToAddRows = false;
@@ -469,6 +436,17 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(1522, 357);
             dataGridView1.TabIndex = 0;
+            // 
+            // tabPage2
+            // 
+            tabPage2.BackColor = Color.Transparent;
+            tabPage2.Controls.Add(dataGridView2);
+            tabPage2.Location = new Point(4, 34);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(1549, 383);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Control de pagos";
             // 
             // dataGridView2
             // 
@@ -482,6 +460,17 @@
             dataGridView2.Size = new Size(1522, 357);
             dataGridView2.TabIndex = 35;
             // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(dataGridView3);
+            tabPage3.Location = new Point(4, 34);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(1549, 383);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Historial de parcialidades aplicadas";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
             // dataGridView3
             // 
             dataGridView3.AllowUserToAddRows = false;
@@ -493,6 +482,17 @@
             dataGridView3.RowHeadersWidth = 62;
             dataGridView3.Size = new Size(1522, 357);
             dataGridView3.TabIndex = 35;
+            // 
+            // btnVolver
+            // 
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnVolver.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnVolver.Location = new Point(1311, 1070);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(219, 49);
+            btnVolver.TabIndex = 34;
+            btnVolver.Text = "Volver";
+            btnVolver.UseVisualStyleBackColor = true;
             // 
             // FrmPagosCfdi
             // 
@@ -539,7 +539,9 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmPagosCfdi";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Pagos CFDI";
+            Load += FrmPagosCfdi_Load;
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown3).EndInit();
@@ -548,10 +550,10 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown6).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
-            tabPage2.ResumeLayout(false);
-            tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
             ResumeLayout(false);
             PerformLayout();

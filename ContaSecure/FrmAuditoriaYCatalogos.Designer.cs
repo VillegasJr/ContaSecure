@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmAuditoriaYCatalogos));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btBuscar = new Button();
             dgvCuentasContables = new DataGridView();
             btnActivarDesactivar = new Button();
             btnGuardarCuenta = new Button();
@@ -79,6 +80,8 @@
             textBox5 = new TextBox();
             label12 = new Label();
             tabPage3 = new TabPage();
+            label33 = new Label();
+            textBox12 = new TextBox();
             label32 = new Label();
             label31 = new Label();
             label30 = new Label();
@@ -101,9 +104,6 @@
             textBox10 = new TextBox();
             label20 = new Label();
             btnVolver = new Button();
-            btBuscar = new Button();
-            textBox12 = new TextBox();
-            label33 = new Label();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCuentasContables).BeginInit();
@@ -164,6 +164,15 @@
             tabPage1.Size = new Size(1572, 1042);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Catálogo de Cuentas";
+            // 
+            // btBuscar
+            // 
+            btBuscar.Location = new Point(1066, 77);
+            btBuscar.Name = "btBuscar";
+            btBuscar.Size = new Size(156, 59);
+            btBuscar.TabIndex = 29;
+            btBuscar.Text = "Buscar";
+            btBuscar.UseVisualStyleBackColor = true;
             // 
             // dgvCuentasContables
             // 
@@ -621,6 +630,24 @@
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Auditoría";
             // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label33.Location = new Point(1216, 315);
+            label33.Name = "label33";
+            label33.Size = new Size(353, 38);
+            label33.TabIndex = 33;
+            label33.Text = "Datos Anteriores / Nuevos";
+            // 
+            // textBox12
+            // 
+            textBox12.Location = new Point(1244, 382);
+            textBox12.Multiline = true;
+            textBox12.Name = "textBox12";
+            textBox12.Size = new Size(302, 587);
+            textBox12.TabIndex = 32;
+            // 
             // label32
             // 
             label32.AutoSize = true;
@@ -811,33 +838,6 @@
             btnVolver.TextAlign = ContentAlignment.TopCenter;
             btnVolver.UseVisualStyleBackColor = true;
             // 
-            // btBuscar
-            // 
-            btBuscar.Location = new Point(1066, 77);
-            btBuscar.Name = "btBuscar";
-            btBuscar.Size = new Size(156, 59);
-            btBuscar.TabIndex = 29;
-            btBuscar.Text = "Buscar";
-            btBuscar.UseVisualStyleBackColor = true;
-            // 
-            // textBox12
-            // 
-            textBox12.Location = new Point(1244, 382);
-            textBox12.Multiline = true;
-            textBox12.Name = "textBox12";
-            textBox12.Size = new Size(302, 587);
-            textBox12.TabIndex = 32;
-            // 
-            // label33
-            // 
-            label33.AutoSize = true;
-            label33.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label33.Location = new Point(1216, 315);
-            label33.Name = "label33";
-            label33.Size = new Size(353, 38);
-            label33.TabIndex = 33;
-            label33.Text = "Datos Anteriores / Nuevos";
-            // 
             // FrmAuditoriaYCatalogos
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -848,6 +848,7 @@
             Controls.Add(tabControl1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmAuditoriaYCatalogos";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Auditoria Y Catalogos";
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);

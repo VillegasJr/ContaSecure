@@ -68,9 +68,9 @@
             btnAgregarMovimiento = new Button();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            dvgEstadosCuenta = new DataGridView();
             tabPage2 = new TabPage();
             dvgMovimientos = new DataGridView();
-            dvgEstadosCuenta = new DataGridView();
             btnVolver = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
@@ -79,9 +79,9 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown4).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dvgEstadosCuenta).BeginInit();
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dvgMovimientos).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dvgEstadosCuenta).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -154,7 +154,7 @@
             comboBox1.FormattingEnabled = true;
             comboBox1.Location = new Point(1170, 169);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(316, 40);
+            comboBox1.Size = new Size(436, 40);
             comboBox1.TabIndex = 3;
             // 
             // label2
@@ -170,7 +170,7 @@
             // btnRefrescar
             // 
             btnRefrescar.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRefrescar.Location = new Point(1238, 224);
+            btnRefrescar.Location = new Point(1311, 223);
             btnRefrescar.Name = "btnRefrescar";
             btnRefrescar.Size = new Size(184, 52);
             btnRefrescar.TabIndex = 5;
@@ -180,7 +180,7 @@
             // btnImportarEstadodeCuenta
             // 
             btnImportarEstadodeCuenta.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnImportarEstadodeCuenta.Location = new Point(1170, 294);
+            btnImportarEstadodeCuenta.Location = new Point(1243, 293);
             btnImportarEstadodeCuenta.Name = "btnImportarEstadodeCuenta";
             btnImportarEstadodeCuenta.Size = new Size(316, 52);
             btnImportarEstadodeCuenta.TabIndex = 6;
@@ -453,6 +453,15 @@
             tabPage1.Text = "Estados Cuenta";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // dvgEstadosCuenta
+            // 
+            dvgEstadosCuenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dvgEstadosCuenta.Location = new Point(22, 20);
+            dvgEstadosCuenta.Name = "dvgEstadosCuenta";
+            dvgEstadosCuenta.RowHeadersWidth = 62;
+            dvgEstadosCuenta.Size = new Size(1502, 441);
+            dvgEstadosCuenta.TabIndex = 35;
+            // 
             // tabPage2
             // 
             tabPage2.Controls.Add(dvgMovimientos);
@@ -472,15 +481,6 @@
             dvgMovimientos.RowHeadersWidth = 62;
             dvgMovimientos.Size = new Size(1502, 441);
             dvgMovimientos.TabIndex = 0;
-            // 
-            // dvgEstadosCuenta
-            // 
-            dvgEstadosCuenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dvgEstadosCuenta.Location = new Point(22, 20);
-            dvgEstadosCuenta.Name = "dvgEstadosCuenta";
-            dvgEstadosCuenta.RowHeadersWidth = 62;
-            dvgEstadosCuenta.Size = new Size(1502, 441);
-            dvgEstadosCuenta.TabIndex = 35;
             // 
             // btnVolver
             // 
@@ -535,7 +535,9 @@
             Controls.Add(label1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FrmEstadosCuenta";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Estados de Cuenta";
+            Load += FrmEstadosCuenta_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
@@ -544,9 +546,9 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown4).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dvgEstadosCuenta).EndInit();
             tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dvgMovimientos).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dvgEstadosCuenta).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
